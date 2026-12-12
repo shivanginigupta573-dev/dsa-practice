@@ -1,29 +1,46 @@
+
 #include<bits/stdc++.h>
 using namespace std;
+
 void solve(int n,int k,vector<int>&a)
 {
-    vector<int>diff;
-    int minm=INT_MAX;
+    int ans=INT_MAX;
+    int even=0;
+
     for(int x:a)
     {
-          if((k-x)>0 && (k-x)<minm)
-          minm=k-x;
+        ans=min(ans,(k-x%k)%k);
+
+        if(x%2==0)
+            even++;
     }
-    cout<<minm<<endl;
+
+    if(k==4)
+    {
+        ans=min(ans,max(0,2-even));
+    }
+
+    cout<<ans<<endl;
 }
+
 int main()
 {
     int t;
     cin>>t;
+
     while(t--)
     {
         int n,k;
-        vector<int>a(n);
-        for(int i=0;i<n;i++)
-        {
-            cin>>a[i];
-        }
-        solve(n,k,a);
+        cin>>n>>k;
 
+        vector<int>a(n);
+
+        for(int i=0;i<n;i++)
+            cin>>a[i];
+
+        solve(n,k,a);
     }
+
+    return 0;
 }
+
